@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#0f8b8d" />
+    <title>Project | Sarzate Consultancy</title>
+    <meta
+      name="description"
+      content="A configurable project detail template for consultancy case studies."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-page="project" data-asset-prefix="." data-page-script="pages/project-page.js">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="site-shell"></div>
+    <main id="main-content"></main>
+    <script type="module">
+      const prefix = document.body.dataset.assetPrefix;
+      const pageScript = document.body.dataset.pageScript;
+      const response = await fetch(`${prefix}/assets/version.json`, { cache: "no-store" });
+      const { version } = await response.json();
+
+      const stylesheet = document.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = `${prefix}/assets/styles.css?v=${version}`;
+      document.head.appendChild(stylesheet);
+
+      await import(`${prefix}/assets/${pageScript}?v=${version}`);
+    </script>
+  </body>
+</html>
